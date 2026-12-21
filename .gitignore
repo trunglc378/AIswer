@@ -1,0 +1,16 @@
+# Nghiên cứu cục bộ; không thuộc kho ứng dụng.
+/Analysis Code - Mika/
+
+# Khóa và cấu hình cục bộ
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+key.properties
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins-dependencies
+build/
