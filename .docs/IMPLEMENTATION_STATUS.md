@@ -1,4 +1,4 @@
-[Giải bài tập](EXERCISES.md) bổ sung EX-01–10 cho APK Android cá nhân, giữ nguyên 42 mã và 18 module gốc. Người dùng tự kiểm tra và tự nộp trong ứng dụng nguồn. Đã triển khai khung Flutter trong `app/`, luồng EX-A/B/C (mock/offline), M14 gatekeeper, 10/10 unit+widget test PASS và build thành công `app-debug.apk`. OCR ML Kit thật, tích hợp AI thật và thử nghiệm trên thiết bị Android/iOS thật chưa chạy.
+[Giải bài tập](EXERCISES.md) bổ sung EX-01–10 cho APK Android cá nhân, giữ nguyên 42 mã và 18 module gốc. Người dùng tự kiểm tra và tự nộp trong ứng dụng nguồn. Đã triển khai khung Flutter trong `app/`, luồng EX-A/B/C và toàn bộ 18 module M01–M18 (mock/offline), giao diện 4 tab, 15/15 unit+widget test PASS và build thành công `app-debug.apk`. OCR ML Kit thật, tích hợp AI thật và thử nghiệm trên thiết bị Android/iOS thật chưa chạy.
 
 # AIswer · Trạng thái triển khai
 

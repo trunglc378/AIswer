@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'src/application/exercise_controller.dart';
+import 'src/application/m14_gatekeeper.dart';
 import 'src/data/in_memory_services.dart';
-import 'src/presentation/exercise_screen.dart';
+import 'src/presentation/aiswer_shell.dart';
 
 void main() {
   runApp(const AiswerApp());
@@ -18,11 +19,13 @@ class AiswerApp extends StatefulWidget {
 }
 
 class _AiswerAppState extends State<AiswerApp> {
+  late final M14Gatekeeper _gatekeeper;
   late final ExerciseController _controller;
 
   @override
   void initState() {
     super.initState();
+    _gatekeeper = M14Gatekeeper();
     _controller =
         widget.controller ??
         ExerciseController(
@@ -31,6 +34,7 @@ class _AiswerAppState extends State<AiswerApp> {
           draftWriter: FakeOfficialDraftApiWriter(),
           scriptExecutor: SafeAndroidScriptExecutor(),
           tempFileCleaner: InMemoryTempFileCleaner(),
+          gatekeeper: _gatekeeper,
         );
   }
 
@@ -42,7 +46,10 @@ class _AiswerAppState extends State<AiswerApp> {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,
       ),
-      home: ExerciseScreen(controller: _controller),
+      home: AiswerShell(
+        exerciseController: _controller,
+        gatekeeper: _gatekeeper,
+      ),
     );
   }
 }

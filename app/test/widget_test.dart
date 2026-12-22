@@ -13,7 +13,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.ensureVisible(find.text('Chạy OCR cục bộ & Phân loại câu'));
-    await tester.tap(find.text('Chạy OCR cục bộ & Phân loại câu'));
+      await tester.tap(find.text('Chạy OCR cục bộ & Phân loại câu'));
       await tester.pumpAndSettle();
 
       // Step 2: Review questions

@@ -19,7 +19,7 @@ TC-01…11 chưa chạy trên Android và iOS. Khi thử, ghi ID, ngày, phiên 
 ### Kết quả kiểm thử tự động & Build APK (2026-12-22)
 - **Môi trường:** Windows 11, Flutter 3.50.4 (Dart 3.14.4), JDK 17.0.12 LTS, Android SDK (Platform 35/36, Build-Tools 35/36).
 - **Package ID debug:** `com.example.aiswer` (tạm cho debug, cần chốt trước phát hành).
-- **Lệnh kiểm chứng:** `flutter test` → **10/10 PASS**; `flutter build apk --debug` → **PASS** (`app/build/app/outputs/flutter-apk/app-debug.apk`).
+- **Lệnh kiểm chứng:** `flutter test` → **15/15 PASS** (gồm 10 test EX-01..10/M14/UI + 5 nhóm test V2-02..V2-05b cho M01–M18, TC-V2-AND-04..14, TC-V2-EXT-10/14/15/16); `flutter build apk --debug` → **PASS** (`app/build/app/outputs/flutter-apk/app-debug.apk`).
 - **Số lần gọi Nộp bài / gửi Enter:** `0` trên toàn bộ ca kiểm thử.
 
 | Mã | Chế độ | Kết quả | Ghi chú & bằng chứng |
