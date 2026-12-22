@@ -1,3 +1,5 @@
+[Giải bài tập](EXERCISES.md) bổ sung EX-01–10 cho APK Android cá nhân, giữ nguyên 42 mã và 18 module gốc. Người dùng tự kiểm tra và tự nộp trong ứng dụng nguồn. Tách lời giải AI khỏi thao tác Android. M14 chỉ duyệt bản nháp.
+
 # AIswer 0.2 · Kiến trúc và module
 
 [Phạm vi và ca nghiệm thu](SCOPE_V02.md) · [Master Prompt](MASTER_PROMPT.md)

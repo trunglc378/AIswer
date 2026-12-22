@@ -1,3 +1,5 @@
+[Giải bài tập](EXERCISES.md) bổ sung EX-01–10 cho APK Android cá nhân, giữ nguyên 42 mã và 18 module gốc. Người dùng tự kiểm tra và tự nộp trong ứng dụng nguồn. Xem bảng truy vết EX riêng ở cuối đặc tả liên kết.
+
 # AIswer · Ma trận truy vết 0.2
 
 Nguồn đối chiếu là mục V báo cáo nghiên cứu tĩnh Mika. 42 khả năng AI, Android và tự động hóa là yêu cầu đích. 12 nhóm dữ liệu và 16 mục kết nối có cả kiểm thử loại trừ. EXT-ZALO là đề xuất riêng của AIswer. Mã EXT gốc theo thứ tự mục V.5. Chưa xác minh tương đương hành vi trên thiết bị.

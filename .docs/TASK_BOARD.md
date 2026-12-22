@@ -1,3 +1,11 @@
+## Ưu tiên APK cá nhân sau P0-01
+
+[Giải bài tập](EXERCISES.md) bổ sung EX-01–10 cho APK Android cá nhân, giữ nguyên 42 mã và 18 module gốc. Người dùng tự kiểm tra và tự nộp trong ứng dụng nguồn.
+
+1. EX-A · V2-02. Dựng luồng nhiều trang, giải cả bài bằng dữ liệu mẫu, duyệt và sao chép thủ công. Kiểm thử ngoại tuyến, build APK debug.
+2. EX-B · V2-02. Tích hợp bộ giải thực qua M02/M07/M14 khi có cấu hình được phép. Kiểm tra chi phí, ảnh, lỗi từng câu, sửa và duyệt. Thiếu dịch vụ vẫn làm EX-C bằng fake.
+3. EX-C · V2-04. Thử hai app Android khác package, API nháp giả và thủ công. Chỉ mở tích hợp thật theo hồ sơ đã xác minh. Kiểm thử riêng kịch bản tùy chọn và bàn giao không nộp. Ghi EX-01–10 theo từng môi trường. iOS không chặn APK cá nhân.
+
 # AIswer · Bảng công việc
 
 ## Cập nhật 0.2

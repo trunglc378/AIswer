@@ -14,3 +14,7 @@ Mọi dòng đều cần kiểm chứng trước khi phát hành tính năng tư
 | Chạy sai tác vụ cục bộ | Danh sách thao tác, kiểm tham số, không Root, giới hạn phiên | TC-V2-EXT-14/15/16 |
 | Lời giải hoặc OCR sai | Sửa bản chép, đối chiếu và hiển thị bất đồng | TC-V2-AI-16 và AND-03 |
 | Thư viện có quyền ngoài phạm vi | Rà nguồn, giấy phép và gói thực tế | TC-09 và danh sách phụ thuộc theo bản build |
+
+## [Giải bài tập](EXERCISES.md)
+
+Rủi ro ghi nhầm ứng dụng, ghi đè, tự chấm, nộp ngầm và đề chứa chỉ dẫn độc hại. M14 kiểm tra lại đích, quyền và thay đổi. Không xác minh được tác dụng phụ thì chỉ hỗ trợ thủ công. Kiểm tra EX-04–10.

@@ -1,3 +1,5 @@
+[Giải bài tập](EXERCISES.md) bổ sung EX-01–10 cho APK Android cá nhân, giữ nguyên 42 mã và 18 module gốc. Người dùng tự kiểm tra và tự nộp trong ứng dụng nguồn. Prompt dưới đây lưu cho đợt tài liệu cũ. Không dùng để code hoặc xuất bản. Dùng [Antigravity](ANTIGRAVITY.md).
+
 # Master Prompt · AIswer 0.2
 
 Sao chép nguyên khối dưới đây vào Codex tại thư mục gốc AIswer.

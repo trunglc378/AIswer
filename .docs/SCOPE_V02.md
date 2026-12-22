@@ -1,3 +1,5 @@
+[Giải bài tập](EXERCISES.md) bổ sung EX-01–10 cho APK Android cá nhân, giữ nguyên 42 mã và 18 module gốc. Người dùng tự kiểm tra và tự nộp trong ứng dụng nguồn. Phạm vi EX ưu tiên khi xử lý bài tập.
+
 # AIswer 0.2 · Phạm vi trợ lý AI học tập và tác vụ
 
 Giữ tên AIswer để duy trì nhận diện và đường dẫn dự án. Tên mô tả mới là **AIswer — Trợ lý AI học tập và tác vụ**. Đây là yêu cầu đích, chưa có bản build. Khi xung đột, tài liệu này và [kiến trúc 0.2](ARCHITECTURE_V02.md) được ưu tiên.

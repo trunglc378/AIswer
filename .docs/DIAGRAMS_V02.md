@@ -148,3 +148,20 @@ else Lỗi hoặc yêu cầu Root
 end
 User->>M18: Đóng phiên và xóa bộ đệm
 ```
+
+## [Giải bài tập](EXERCISES.md)
+
+```mermaid
+flowchart TD
+  A[Nhập các trang] --> B[Duyệt đề và quyền gửi]
+  B --> C[Giải cả bài và kiểm tra từng câu]
+  C --> D[Người dùng chọn đáp án]
+  D --> E{Cơ chế đã xác minh}
+  E -->|API nháp| F[Duyệt nhóm và đọc lại]
+  E -->|Kịch bản cố định| G[Chủ động điền từng trường]
+  E -->|Không rõ| H[Sao chép thủ công]
+  F --> I[Dừng và bàn giao]
+  G --> I
+  H --> I
+  I --> J[Người dùng tự kiểm tra và nộp ở app gốc]
+```

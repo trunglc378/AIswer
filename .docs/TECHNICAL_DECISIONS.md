@@ -14,3 +14,7 @@
 | TD-12 | Terminal cục bộ, không tự nâng quyền | Chưa có ca bắt buộc Root. |
 
 Xem [kiến trúc](ARCHITECTURE_V02.md) và [phạm vi](SCOPE_V02.md).
+
+## [Giải bài tập](EXERCISES.md)
+
+TD-13 · Ưu tiên APK Android cá nhân. Hỗ trợ nhiều ứng dụng theo hồ sơ từng phiên bản. Mặc định nhập và sao chép thủ công. Chỉ API nháp được phép ghi nhóm. Không tự nộp. Giữ 18 module, chưa cần tách module mới.
