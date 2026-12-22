@@ -1,28 +1,27 @@
-# AIswer · Báo cáo 4 — Thiết kế phần mềm
+# AIswer 0.2 · Báo cáo 4 — Thiết kế phần mềm
 
-**Thiết kế mục tiêu.** Chưa có cấu trúc source Flutter để xác nhận ánh xạ.
+[Phạm vi](../SCOPE_V02.md) · [Kiến trúc](../ARCHITECTURE_V02.md) · [Ma trận truy vết](../TRACEABILITY_V02.md) · [Sơ đồ](../DIAGRAMS_V02.md)
 
-## Thành phần
-| Thành phần | Trách nhiệm |
+### Ranh giới thực thi
+
+Flutter/Dart quản lý giao diện và trạng thái. Adapter Kotlin và Swift chỉ cung cấp thao tác nền tảng đã được phép. M14 kiểm tra mọi thao tác, kể cả khi khôi phục. Không yêu cầu backend riêng cho bản thử.
+
+| Đường đi | Hợp đồng và điều kiện dừng |
 |---|---|
-| Flutter UI / Dart | Nhập, sửa, hiển thị đích nhận, xác nhận và trình bày kết quả |
-| Điều phối phiên | Quản lý snapshot bản nháp, vô hiệu xác nhận khi có thay đổi, ngăn gửi lặp |
-| OCR Adapter | Đề xuất ML Kit trên Android và Apple Vision trên iOS; thử dữ liệu tiếng Việt khi ngoại tuyến trước khi chọn chính thức |
-| Provider Adapter | Một nhà cung cấp qua HTTPS; timeout, phân loại lỗi; không chuyển hướng, không tự thử lại |
-| Secure Store | Android Keystore bảo vệ khóa mã hóa dùng cho thông tin API; iOS Keychain lưu bí mật với phạm vi không đồng bộ/chuyển thiết bị; cấu hình thực tế phải được thử nghiệm |
+| M01 → M08 → M14 | ContextSelection giới hạn ngữ cảnh. TaskPlan gồm bước, thời gian và ngân sách. Nếu thiếu thông tin, hỏi lại trước khi chọn công cụ. |
+| M14 → M02, M03, M07 | ActionPreview gắn với nội dung, đích, model, KeyRef, phiên bản công cụ và giá. Chỉ M02 tra bí mật lúc gửi qua HTTPS có xác minh TLS. Đổi khóa hoặc model dự phòng tạo bản duyệt mới. Không tự chuyển hướng hoặc đổi khóa để vượt hạn mức. |
+| M14 → M04, M05, M06 | MemoryItem cần đồng ý. Document quản lý phiên bản và vòng đời. Chunk và Citation phục vụ tìm kiếm và dẫn nguồn. PromptVersion và SkillManifest không cấp quyền thực thi. |
+| M09, M10 → M08 → M14 | Gắn WorkflowVersion và OperationId vào Checkpoint. Mỗi lần phát lại kiểm lại quyền, dữ liệu và phiên bản. |
+| M14 → M15, M16, M17 | Kiểm plugin đóng gói, schema MCP và đích chia sẻ riêng. Không thực thi chỉ dẫn chứa trong kết quả. Skydive chỉ dùng mock. |
+| Người học → M14 → M11–M13 | Chỉ kịch bản Android cố định do người học chọn. Không cho AI tự lập và chạy thao tác qua AccessibilityService. MediaProjection giới hạn từng phiên. |
+| Người học tại máy → M14 → M18 | Terminal quản lý phiên. Shell nhận CommandSpec có kiểu trong phạm vi app Android, giới hạn thư mục, thời gian và đầu ra. Cấm Agent, plugin, MCP, Skydive và lịch truy cập. iOS chỉ chẩn đoán trong app. |
 
-## Trạng thái và hợp đồng
-Draft → OCR (nếu có) → Review → Sending → Result hoặc Error. Chỉ nút xác nhận trong Review mới được tạo Sending. Snapshot gồm nội dung, tên miền, provider/model và số hiệu bản nháp; khi đổi bản nháp hoặc đích, phải xem lại. Kết quả muộn của yêu cầu đã hủy không gắn vào phiên mới. Nếu hủy sau khi mạng đã gửi, không hứa thu hồi nội dung từ nhà cung cấp.
+### Gửi và phục hồi
 
-Đầu vào đề xuất: QuestionDraft (text, revision), ProviderConfig (provider, model, host; không có khóa), RequestSnapshot (text, revision, destination, requestId). Đầu ra hợp đồng nội bộ: AnswerResult (suggestedAnswer tùy chọn, explanation, uncertainty, missingContext). Kiểm cấu trúc/độ dài; kết quả không hợp lệ báo lỗi thay vì thực thi hoặc đoán đáp án. Không định nghĩa backend riêng hay endpoint giả của AIswer.
+1. Tạo mã thao tác và bản xem trước. Ngay trước khi gửi, kiểm lại quyền và tiêu thụ phê duyệt đúng một lần. Chặn bấm lặp. Hủy trước thời điểm này tạo 0 yêu cầu.
+2. Nếu mất mạng sau khi bắt đầu gửi, giữ trạng thái chưa rõ. Khi mở lại, bỏ duyệt cũ, đối chiếu mã tác vụ qua M14 nếu được phép hoặc bàn giao. Không phát lại yêu cầu chưa rõ kết quả.
+3. Đối chiếu mã phiên và mã thao tác trước khi nhận kết quả. Loại kết quả muộn của phiên đã hủy. Dừng bước tiếp theo và giải phóng tài nguyên phiên. Không cam kết thu hồi dữ liệu đã gửi.
 
-## Vòng đời dữ liệu
-| Dữ liệu | Nơi xử lý | Thời hạn/đích |
-|---|---|---|
-| Ảnh | Bộ chọn hệ thống, bộ nhớ hoặc vùng cache riêng | Chỉ OCR; xóa bản tạm sau khi không còn cần; dọn phiên bỏ dở khi mở lại; không xóa ảnh gốc |
-| Bản nháp/lời giải | Bộ nhớ phiên | Chỉ phần chữ đã duyệt tới nhà cung cấp; không lưu DB mặc định |
-| Khóa | Kho bí mật hệ điều hành | Chỉ gửi cho đích cấu hình dưới dạng thông tin xác thực; không sao lưu hoặc log |
-| Cấu hình không bí mật | Vùng riêng của app | Provider/model; không sinh tệp đính kèm chẩn đoán mặc định |
+### Lưu trữ
 
-## Ranh giới phát hành
-Tách adapter giả dùng trong test khỏi đường gửi thật; không nhúng tài khoản thử hoặc cấu hình HTTP vào bản phát hành. Kiểm quyền Manifest hợp nhất, thành phần được xuất, quyền và cấu hình mạng iOS, bản sao lưu, dependency và giấy phép. Không nhập dữ liệu nội bộ. Không tuyên bố OCR hỗ trợ mọi ảnh hoặc nhà cung cấp không lưu dữ liệu; chính sách lưu của nhà cung cấp là việc cần kiểm trước khi chọn.
+Xóa bản tạm khi kết thúc phiên. Giữ riêng tài liệu nhập kho, sở thích, lịch và quy trình theo lựa chọn đến khi xóa. Mã hóa dữ liệu riêng, loại bí mật khỏi sao lưu. Checkpoint chỉ giữ mã, phiên bản, bước và trạng thái cần phục hồi. Nhật ký chỉ chứa mã lỗi và thông tin kỹ thuật tối thiểu.

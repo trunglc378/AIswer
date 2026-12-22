@@ -1,11 +1,16 @@
 # AIswer · Quyết định kỹ thuật
 
-| Mã | Định hướng | Đánh đổi hoặc điều kiện xem lại |
+| Mã | Quyết định hiện hành | Điều kiện đánh giá lại |
 |---|---|---|
-| TD-01 | Một Flutter/Dart, Android trước; lớp kết nối Kotlin/Swift khi cần | Không chia hai dự án trừ khi thử nghiệm cho thấy API bản địa không đáp ứng; iOS vẫn cần macOS/Xcode |
-| TD-02 | OCR cục bộ, ML Kit và Apple Vision là phương án đề xuất | Chỉ chốt sau đo tiếng Việt và xác nhận offline; OCR không làm đổi nội dung đã duyệt |
-| TD-03 | Một adapter AI, đích HTTPS cố định theo nhà cung cấp, không server trung gian | Chọn provider sau khi kiểm chi phí, việc giữ dữ liệu và kiểu xác thực; chưa chọn |
-| TD-04 | Không lưu lịch sử MVP, không có agents/tools hoạt động trên thiết bị | Nếu sau này thêm lịch sử, ra yêu cầu riêng về xóa, sao lưu và chuyển máy |
-| TD-05 | Không chép mã, thư viện hoặc script Mika | Giữ kiểm chứng nguồn phụ thuộc và giấy phép; đổi kiến trúc qua đặc tả, không tự tăng quyền |
+| TD-01 | Flutter/Dart, Kotlin cho Android và Swift cho iOS | Đánh giá riêng từng API nền tảng. |
+| TD-02 | Thử OCR cục bộ ML Kit và Vision | Chốt sau benchmark tiếng Việt ngoại tuyến. |
+| TD-05 | Phát triển độc lập, không nhập mã hay bản trích xuất Mika | Kiểm kê phiên bản, quyền và giấy phép trước phát hành. |
+| TD-06 | Giữ tên AIswer | Định vị trợ lý học tập và tác vụ. |
+| TD-07 | Nhiều hồ sơ AI, một đích cho mỗi yêu cầu | Đổi đích, model hoặc khóa phải duyệt lại. |
+| TD-08 | Bộ nhớ tùy chọn, công cụ và lịch qua M14 | Không mở công cụ thiếu mô tả quyền hoặc chi phí. |
+| TD-09 | Tách kịch bản Android khỏi AI tự hành | Đánh giá từng kịch bản theo chính sách phân phối. |
+| TD-10 | Chia sẻ hệ thống, hoãn Zalo OA | Cần tài khoản, quyền, chi phí và thiết kế xác thực. |
+| TD-11 | Skydive chỉ dùng mock | Chờ giao thức được phép và bằng chứng tích hợp. |
+| TD-12 | Terminal cục bộ, không tự nâng quyền | Chưa có ca bắt buộc Root. |
 
-Ranh giới bắt buộc: xem [SRS](Bao%20cao%203/Report3_SRS_VIE.md). Quyết định chọn phiên bản SDK, định danh package/bundle ID và máy iPhone kiểm thử còn mở.
+Xem [kiến trúc](ARCHITECTURE_V02.md) và [phạm vi](SCOPE_V02.md).

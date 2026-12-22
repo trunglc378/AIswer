@@ -1,13 +1,16 @@
-# AIswer · Rủi ro và kiểm soát từ phân tích Mika
+# AIswer · Sổ rủi ro 0.2
 
-Nguồn tham khảo cục bộ: báo cáo tổng hợp và 14 chuyên đề trong thư mục nghiên cứu Mika, bản phân tích ghi Git HEAD e8b538562. Phát hiện từ đọc tĩnh là khả năng có điều kiện, không phải kết luận có mã độc, đã khai thác hay đã gửi dữ liệu. Bản trích xuất không thuộc mã nguồn, build hay gói phát hành AIswer.
+Mọi dòng đều cần kiểm chứng trước khi phát hành tính năng tương ứng. [Ma trận ca thử](TRACEABILITY_V02.md) ghi tình trạng từng nền tảng.
 
-| Chuyên đề nguồn | Quyết định AIswer | Kiểm chứng |
+| Nguy cơ | Biện pháp | Bằng chứng cần có |
 |---|---|---|
-| 01, 02, 03, 12: dữ liệu điện thoại, màn hình, thông báo và quyền | Chỉ nhận văn bản hoặc ảnh tự chọn; không đọc ứng dụng bên ngoài hoặc yêu cầu quyền rộng | TC-02/03/09 |
-| 04, 09: máy chủ từ xa, HTTP và chứng chỉ | Chỉ một nhà cung cấp được chọn, hiển thị đích, HTTPS, không redirect hoặc relay | TC-04/06 |
-| 05, 07, 10: cấp quyền hàng loạt, shell, trình chạy và công cụ | Không cài hoặc chạy các thành phần đó; AI trả văn bản, không có quyền hành động | TC-08/09 |
-| 06, 14: thư viện đóng gói, dấu vết nguồn | Rà nguồn độc lập, phiên bản, giấy phép và quyền; không mang bản nhị phân Mika sang | TC-09 |
-| 08, 11, 13: bí mật dạng rõ, dữ liệu lưu và sao lưu | Không xuất cấu hình chứa khóa, không log nội dung, không lưu lịch sử mặc định, dọn ảnh tạm | TC-03/07 |
-
-Rủi ro còn lại: nhà cung cấp có chính sách giữ dữ liệu riêng, OCR đọc sai, AI giải sai, và khóa trên thiết bị người dùng không bảo đảm an toàn trước thiết bị đã bị xâm phạm. Không thử khóa thật trước khi chốt nhà cung cấp và giới hạn chi phí. Căn cứ nghiệm thu nằm ở [Báo cáo 5](Bao%20cao%205/Report5_Test_Documentation.md), không dựa vào mức điểm của Mika.
+| Gửi nhầm ảnh, đích hoặc ngữ cảnh | Xem trước, xóa metadata, duyệt một lần | TC-V2-AI-01/02/06 và lưu lượng thử đã lọc |
+| Lộ khóa qua log hoặc sao lưu | Kho bí mật hệ điều hành, chỉ dùng KeyRef | TC-07 với khóa giả và bản sao lưu thử |
+| Gửi lặp hoặc vượt ngân sách | Mã thao tác, trạng thái chờ, không tự thử lại | TC-V2-AUTO-09/10, mô phỏng mất mạng |
+| Đọc nhầm trường nhạy cảm | Giới hạn cửa sổ, dừng khi rút quyền | TC-V2-AND-01/12/13 trên thiết bị thử |
+| Công cụ vượt quyền | Kiểm tra schema, tách quyền và chặn lệnh từ nội dung | TC-V2-EXT-02/11/16 |
+| Tài liệu đã xóa còn truy xuất được | Xóa bản lưu, chỉ mục và cache | TC-V2-AI-13 và DATA-10 |
+| Lộ dữ liệu qua chia sẻ | Xem trước, không tự gửi, ngắt phiên | TC-V2-EXT-ZALO và EXT-10 |
+| Chạy sai tác vụ cục bộ | Danh sách thao tác, kiểm tham số, không Root, giới hạn phiên | TC-V2-EXT-14/15/16 |
+| Lời giải hoặc OCR sai | Sửa bản chép, đối chiếu và hiển thị bất đồng | TC-V2-AI-16 và AND-03 |
+| Thư viện có quyền ngoài phạm vi | Rà nguồn, giấy phép và gói thực tế | TC-09 và danh sách phụ thuộc theo bản build |

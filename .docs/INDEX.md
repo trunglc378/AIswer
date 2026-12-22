@@ -1,5 +1,11 @@
 # AIswer · Mục lục tài liệu
 
+## Bản 0.2 hiện hành
+
+[Phạm vi 0.2](SCOPE_V02.md) · [Kiến trúc 0.2](ARCHITECTURE_V02.md) · [Master Prompt](MASTER_PROMPT.md)
+
+[Ma trận 71 dòng](TRACEABILITY_V02.md) · [Sơ đồ luồng](DIAGRAMS_V02.md) · [Prototype](prototype-v02/index.html) · [Kết quả Playwright](prototype-v02/EVIDENCE.md)
+
 | Tài liệu | Dùng để |
 |---|---|
 | [Báo cáo 1](Bao%20cao%201/Report1_Gioi_thieu.md) | Định vị, mục đích, phạm vi và giới hạn |
@@ -8,10 +14,29 @@
 | [Báo cáo 4](Bao%20cao%204/Report4_SDS_VIE.md) | Thiết kế, trạng thái, mạng và vòng đời dữ liệu |
 | [Báo cáo 5](Bao%20cao%205/Report5_Test_Documentation.md) | Ca kiểm thử, truy vết, điều kiện nghiệm thu |
 | [Báo cáo 6](Bao%20cao%206/Report6_Huong_Dan_Build_Va_Su_Dung.md) | Chuẩn bị môi trường và hướng dẫn mục tiêu |
-| [Đối chiếu Mika](SECURITY_RISK_REGISTER.md) | Rủi ro, kiểm soát và bằng chứng cần có |
-| [Đầu bài](Yeu%20cau%20phan%20mem.md) · [Ngữ cảnh](PROJECT_CONTEXT.md) | Phạm vi ngắn gọn |
+| [Sổ rủi ro](SECURITY_RISK_REGISTER.md) | Rủi ro, kiểm soát và bằng chứng cần có |
 | [Quyết định](TECHNICAL_DECISIONS.md) · [Bảng việc](TASK_BOARD.md) | Hồ sơ quyết định và công việc |
 | [Trạng thái](IMPLEMENTATION_STATUS.md) · [Kết quả kiểm thử](TEST_RESULTS.md) | Phân biệt kế hoạch và kết quả thực tế |
-| [Master prompt](MASTER_PROMPT.md) · [Bàn giao](HANDOVER.md) · [Nhật ký](../work_log.md) | Tiếp tục khi đổi phiên |
+| [Master prompt](MASTER_PROMPT.md) · [Bàn giao](HANDOVER.md) | Tiếp tục khi đổi phiên |
 
-Mẫu cấu trúc: 6 báo cáo và các hồ sơ vận hành của SATW trong phiên “Hướng dẫn build và chạy thử”. Không kế thừa số liệu thử nghiệm, mã, quy trình Windows, lịch nền hoặc tự điền/nộp. Chức năng replay và vai trò riêng của SATW không được chuyển nguyên sang. Nguồn Mika chỉ dùng để xác định biện pháp an toàn.
+
+## Đặc tả module
+
+- [M01 · Hội thoại và ngữ cảnh từng lượt](modules/M01.md)
+- [M02 · Hồ sơ, model, khóa, luân chuyển và dự phòng](modules/M02.md)
+- [M03 · Thị giác, tạo ảnh/video, âm thanh, STT/TTS](modules/M03.md)
+- [M04 · Sở thích và bộ nhớ được duyệt](modules/M04.md)
+- [M05 · Tài liệu, phiên bản, tìm kiếm và dẫn nguồn](modules/M05.md)
+- [M06 · Kỹ năng và mẫu hướng dẫn](modules/M06.md)
+- [M07 · Đối chiếu lời giải và phát hiện mâu thuẫn](modules/M07.md)
+- [M08 · Phân rã mục tiêu, chọn công cụ và điều phối](modules/M08.md)
+- [M09 · Ghi nhận, học và phát lại quy trình](modules/M09.md)
+- [M10 · Lịch, điều kiện, phục hồi, loại trùng](modules/M10.md)
+- [M11 · Cấu trúc UI, chụp, OCR, chờ và nhận diện trường](modules/M11.md)
+- [M12 · Cử chỉ, nhập liệu, chuyển ứng dụng và liên kết](modules/M12.md)
+- [M13 · Bảng nổi, trạng thái phiên và dừng khẩn](modules/M13.md)
+- [M14 · Quyền, ngân sách, xác nhận, hủy và bàn giao](modules/M14.md)
+- [M15 · Plugin đóng gói đã rà soát, phiên bản và thu hồi](modules/M15.md)
+- [M16 · MCP client runtime, danh mục công cụ và ngắt kết nối](modules/M16.md)
+- [M17 · Chia sẻ, Zalo và ChatGPT Skydive](modules/M17.md)
+- [M18 · Terminal, Shell cục bộ và đánh giá nhu cầu Root](modules/M18.md)

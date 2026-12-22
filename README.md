@@ -1,9 +1,13 @@
-# AIswer
+# AIswer — Trợ lý AI học tập và tác vụ
 
-Trợ lý học tập AI trên Android và iOS. **Hỏi bài, hiểu lời giải.**
+Thiết kế 0.2 cho Android và iOS bằng Flutter/Dart. Chưa có mã Flutter, bản cài hay kết quả kiểm thử ứng dụng.
 
-**Trạng thái:** dự thảo thiết kế 0.1; chưa có mã ứng dụng Flutter và chưa có bản cài để chạy.
+Bắt đầu tại [mục lục](.docs/INDEX.md), [18 tiêu chí và 42 yêu cầu](.docs/SCOPE_V02.md), [18 module](.docs/ARCHITECTURE_V02.md) và [Master Prompt](.docs/MASTER_PROMPT.md).
 
-Người học dán câu hỏi hoặc chọn ảnh. Ảnh được nhận dạng chữ trên máy; người học sửa văn bản, xem đúng nội dung và đích nhận rồi mới xác nhận gửi AI. Ứng dụng hiển thị lời giải để người học tự đối chiếu. Không điều khiển ứng dụng khác và không tự nộp bài.
+Luồng thử đầu tiên giữ OCR cục bộ, duyệt văn bản và API giả. Đích mở rộng gồm AI Agent, đa phương tiện, tự động hóa, tích hợp Android, plugin, MCP và chia sẻ có kiểm soát. Phát triển độc lập, không chạy hoặc sao chép Mika, không đưa khóa thật hay dữ liệu riêng vào Git.
 
-Bắt đầu từ [mục lục tài liệu](.docs/INDEX.md). Phát triển độc lập; không chép hoặc chạy mã, thư viện hay công cụ Mika. Không thêm khóa thật, ảnh cá nhân hoặc bản trích xuất Mika vào kho mã.
+## Xem thử
+
+Mở [index.html](.docs/prototype-v02/index.html) từ bản sao cục bộ. [Kết quả và cách chạy Playwright](.docs/prototype-v02/EVIDENCE.md) chỉ áp dụng cho prototype. Android được ưu tiên triển khai. iOS cần kiểm chứng riêng.
+
+Tra [ma trận yêu cầu](.docs/TRACEABILITY_V02.md) và [sơ đồ](.docs/DIAGRAMS_V02.md) để tìm module, luồng xử lý và ca kiểm thử.

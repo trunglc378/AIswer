@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>AIswer · Phòng học</title>
+<link rel="stylesheet" href="ui.css">
+<script defer src="app.js"></script>
+<header><strong>✳ AIswer</strong><small>0.2 · Mô phỏng ngoại tuyến</small></header>
+<main>
+<nav aria-label="Không gian">
+<button id="chat" aria-pressed="true">Hội thoại</button>
+<button id="images">Vùng ảnh</button>
+<button id="tools">Công cụ</button>
+<button id="tasks">Lịch học</button>
+<button id="local">Phiên thử</button>
+</nav>
+<article>
+<small>VẬT LÝ 10　 /　 BÀI 04</small>
+<section>
+<h1>Định luật II Newton</h1>
+<div id="thread" aria-live="polite"><p>Khi hợp lực không đổi, nếu khối lượng tăng gấp đôi thì gia tốc giảm một nửa.</p></div>
+<label><input id="context" type="checkbox" checked> Kèm giải thích ban đầu</label>
+<label>Hồ sơ <select id="model"><option value="A">Sen · A · K1</option><option value="B">Mây · B · K2</option></select></label>
+<textarea id="ask" aria-label="Câu hỏi" maxlength="250">Cho mình một ví dụ.</textarea>
+<button id="send" class="primary">Xem trước câu hỏi ↗</button>
+</section>
+<section hidden>
+<h1>Chọn vùng trong ảnh mẫu</h1>
+<div class="sheet"><button id="regionA" aria-pressed="true">①　v = v₀ + at</button><button id="regionB">②　F = ma</button></div>
+<p>OCR ngoại tuyến · <b id="ocr">v = v₀ + at</b></p>
+<button class="primary" id="vision">Duyệt riêng vùng ảnh cho AI</button>
+</section>
+<section hidden>
+<h1>Quyền trong phiên</h1>
+<p>Chỉ đọc thẻ mẫu số 1. Tải lại trang để kết thúc mọi quyền.</p>
+<h2>Plugin · Thẻ nhớ v1</h2>
+<button id="plugin">Cấp quyền</button><button disabled id="useplugin">Đọc thẻ</button>
+<h2>MCP · Máy chủ mẫu v1</h2>
+<button id="mcp">Cấp quyền</button><button disabled id="usemcp">Tra cứu</button>
+</section>
+<section hidden>
+<h1>Lịch học nội bộ</h1>
+<label>Giờ ôn mỗi ngày <input type="time" id="time" value="19:30"></label>
+<button id="schedule">Đặt lịch</button>
+<p id="agenda"></p>
+<button id="resume" class="primary" disabled>Khôi phục bài đang dở</button>
+<h2>Bàn giao cho người học</h2>
+<button id="share">Chia sẻ thẻ qua Zalo</button>
+</section>
+<section hidden>
+<h1>Phiên thử tại máy</h1>
+<label>Mã mẫu (1 hoặc 2) <input id="sample" value="1" size="3"></label>
+<h2>ChatGPT Skydive · M17</h2>
+<p id="sky">Kết nối thật BLOCKED · Chưa xác minh giao thức.</p>
+<button id="skydive">Thử Skydive với thẻ mẫu</button>
+<h2>Terminal · M18</h2>
+<p id="root">Root BLOCKED · Quyền thường đủ để kiểm tra tệp.</p>
+<button id="shell">Shell · Kiểm tra tệp mẫu</button>
+</section>
+<footer><span id="status" role="status">Chỉ dùng dữ liệu giả.</span><small>Đã duyệt <b id="count">0</b></small></footer>
+</article>
+</main>
+<dialog aria-labelledby="title">
+<small>M14　 /　 0 ĐỒNG　 /　 MÔ PHỎNG</small>
+<h2 id="title">Xác nhận một lần</h2>
+<p id="preview"></p>
+<button id="approve" class="primary">Duyệt</button>
+<button id="cancel">Hủy</button>
+<div id="faults"><button id="expire">Thử hết hạn</button><button id="disconnect">Thử ngắt kết nối</button></div>
+</dialog>
+</html>

@@ -1,12 +1,18 @@
 # AIswer · Bảng công việc
 
-| Mã | Việc | Trạng thái | Điều kiện xong |
-|---|---|---|---|
-| DOC-01 | Bộ hồ sơ Markdown theo mẫu SATW | Hoàn thành bản dự thảo | Mục lục đầy đủ; không trộn nghiên cứu vào mã |
-| P0-01 | Chốt package ID, phiên bản SDK, môi trường và thiết bị | Chưa làm | App Flutter mẫu chạy trên Android; kế hoạch macOS cụ thể |
-| P1-01 | Luồng chữ và API giả | Chưa làm | TC-01/04/05/08 |
-| P2-01 | Adapter OCR và bảo vệ khóa | Chưa làm | TC-02/03/07 |
-| P2-02 | Chọn nhà cung cấp và gọi thật trong hạn mức | Chưa làm | TC-04/05/06/10 dùng cấu hình đã duyệt |
-| P3-01 | Rà gói phát hành và kiểm iOS | Chưa làm | TC-09/11 có bằng chứng trên hai nền tảng |
+## Cập nhật 0.2
 
-Không dùng bảng này làm kết quả QC; ghi từng lần chạy vào [TEST_RESULTS](TEST_RESULTS.md).
+[Phạm vi 0.2](SCOPE_V02.md) · [Kiến trúc 0.2](ARCHITECTURE_V02.md) · [Master Prompt](MASTER_PROMPT.md)
+
+| Mã | Công việc | Điều kiện hoàn thành |
+|---|---|---|
+| V2-01 | Truy vết và thiết kế M01–18 | Đủ 42 ca cùng bằng chứng nguồn và khoảng cách |
+| V2-02 | M01–07 và M14 | Mock dữ liệu, khóa, chi phí, hủy và quyền |
+| V2-03 | M08–10 | Dừng, khôi phục và phát lại không trùng |
+| V2-04 | M11–13 | Đánh giá 14 AND và thử trên Android được phép |
+| V2-05 | M15–17 | Thu hồi plugin/MCP, chia sẻ và thử Zalo |
+| V2-05a | M17 Skydive | Mock kết nối và ngắt, xác minh điều kiện tích hợp thật |
+| V2-05b | M18 Terminal và Shell | Kiểm tra giới hạn, hủy và vận hành không Root |
+| V2-06 | Nghiệm thu | Kết quả riêng từng nền tảng và quyết định phát hành |
+
+V2-01 đã có đặc tả và ma trận. Còn thiếu bằng chứng chạy đối chiếu Mika. Các bước triển khai tiếp theo chưa chạy. P0-01 là chọn package ID, SDK, thiết bị và kế hoạch macOS trước khi dựng Flutter. Mỗi tác vụ chỉ đóng sau khi ghi kết quả vào [sổ kiểm thử](TEST_RESULTS.md).
