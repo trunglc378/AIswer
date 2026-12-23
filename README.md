@@ -1,8 +1,8 @@
-**Ưu tiên triển khai** · [Giải bài tập](.docs/EXERCISES.md) trên nhiều ứng dụng Android, APK cài riêng. Giải toàn bộ đề đã nhập, hỗ trợ điền nháp theo khả năng từng ứng dụng, người dùng tự kiểm tra và tự nộp. [Prompt code cho Antigravity](.docs/ANTIGRAVITY.md).
+**Ưu tiên triển khai** · [Giải bài tập](.docs/EXERCISES.md) tự động trên ứng dụng Android (Ứng dụng A): Người dùng mở Ứng dụng A, đăng nhập và mở bài tập → AIswer tự động đọc/chụp đề, OCR cục bộ (ML Kit), giải bằng AI thật (Gemini/OpenAI) và tự động điền kết quả vào Ứng dụng A → Người dùng tự kiểm tra và tự quyết định nộp bài. (Đã bỏ chức năng điền nháp qua Draft API).
 
 # AIswer — Trợ lý AI học tập và tác vụ
 
-Thiết kế 0.2 cho Android và iOS bằng Flutter/Dart. Chưa có mã Flutter, bản cài hay kết quả kiểm thử ứng dụng.
+Ứng dụng Flutter/Dart hỗ trợ Android (kèm Bảng nổi chạy nền & Dịch vụ Trợ năng tự động điền) và iOS.
 
 Bắt đầu tại [mục lục](.docs/INDEX.md), [18 tiêu chí và 42 yêu cầu](.docs/SCOPE_V02.md), [18 module](.docs/ARCHITECTURE_V02.md) và [Master Prompt tài liệu cũ](.docs/MASTER_PROMPT.md).
 

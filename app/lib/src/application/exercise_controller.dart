@@ -131,6 +131,24 @@ class ExerciseController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void addImagePage(String imagePath) {
+    if (imagePath.trim().isEmpty) return;
+    final nextOrder = _pages.length + 1;
+    _tempFileCleaner.trackTempFile(imagePath);
+    final page = ExercisePage(
+      id: 'img_$nextOrder',
+      order: nextOrder,
+      imagePath: imagePath,
+      rawText: '[Ảnh trang $nextOrder — nhấn Chạy OCR để nhận dạng chữ]',
+      contentHash: 'img_${imagePath.hashCode}_$nextOrder',
+      ocrStatus: OcrStatus.pending,
+    );
+    _pages = ExercisePageParser.deduplicateAndSort([..._pages, page]);
+    _statusMessage = 'Đã thêm ảnh trang $nextOrder. Nhấn "Chạy OCR cục bộ & Phân loại câu" để trích xuất đề.';
+    _invalidateApprovals('PAGE_ADDED');
+    notifyListeners();
+  }
+
   void removeDuplicatePages() {
     _pages = _pages.where((p) => !p.isDuplicate).toList();
     _statusMessage = 'Đã xóa các trang trùng lặp.';

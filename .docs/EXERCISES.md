@@ -1,17 +1,15 @@
-# Giải bài tập trên nhiều ứng dụng Android
+# Giải bài tập tự động trên ứng dụng Android (Ứng dụng A)
 
-Bổ sung cho AIswer 0.2 · APK cài riêng · Chưa triển khai
+Cập nhật cho AIswer bản dùng thật · APK Android · Tích hợp Bảng nổi chạy nền, OCR cục bộ (ML Kit), AI thật (Gemini/OpenAI) và Tự động điền vào Ứng dụng A.
 
-Người dùng đưa đủ trang vào AIswer, duyệt đề, yêu cầu giải cả bài, chọn đáp án muốn điền, rồi kiểm tra trực tiếp trong ứng dụng gốc và tự nhấn Nộp. AIswer không có hành động nộp, kể cả qua API, lịch, plugin hay xác nhận hộ. Chỉ dùng ở nơi cho phép trợ giúp. Không hỗ trợ vượt giới hạn thi hoặc bảo vệ màn hình.
+## Quy trình chuẩn
 
-## Người dùng sẽ thấy gì?
-
-1. Chọn **Giải bài tập → Thêm trang**. Nhập ảnh, tệp hoặc văn bản tự chia sẻ từ ứng dụng A. Sắp xếp, xóa trang trùng, ghép câu bị ngắt trang. Có thể tiếp tục thêm trang. Không tự cuộn hay tự chuyển app để thu thập đề.
-2. **Duyệt đề** hiển thị số trang, số câu, lựa chọn và vùng hình. Người dùng sửa OCR và xác nhận đã thêm đủ. Nếu chưa biết tổng số câu, ghi “đã nhập N câu”, không khẳng định đã đủ bài.
-3. **Giải toàn bộ** xử lý tất cả câu đã nhập. Trước khi gọi AI ngoài máy, M14 hiển thị dữ liệu, model, đích, số lượt và trần phí. Chỉ gửi chữ đã duyệt. Ảnh cần duyệt vùng riêng, bỏ metadata. Khi đổi nội dung hoặc vượt phạm vi đã duyệt, dừng để duyệt lại.
-4. **Xem lời giải** cho sửa từng đáp án, giải lại câu lỗi và bỏ chọn câu không muốn điền. Tách trạng thái đã giải, cần xem, đã duyệt và đã điền. Câu thiếu dữ kiện, mâu thuẫn hoặc không khớp phải chờ sửa. Không chọn sẵn các câu này.
-5. **Điền bản nháp** cho xem đích, câu, giá trị hiện có và thay đổi dự kiến. Người dùng chọn rõ từng đáp án, có thể duyệt một nhóm thay đổi đã liệt kê qua API nháp. Không ghi đè bản sửa khi chưa duyệt riêng. Đọc lại giá trị nếu được hỗ trợ, nếu không thì ghi “chưa xác minh”.
-6. **Kiểm tra trong ứng dụng gốc** liệt kê câu còn thiếu và sai khác. Kết thúc quyền thao tác trước khi bàn giao. Người dùng tự kiểm tra và tự nộp bên ứng dụng gốc. Không theo dõi kết quả nộp.
+1. **Người dùng mở Ứng dụng A**: Tự đăng nhập và mở màn hình bài tập trên Ứng dụng A.
+2. **AIswer tự động thu thập đề (Bảng nổi / Chạy nền)**: Thông qua nút nổi `AIswer` hoặc dịch vụ Trợ năng (`AiswerAccessibilityService`), AIswer tự động đọc/copy văn bản hoặc chụp ảnh màn hình bài tập từ Ứng dụng A, sau đó chạy **ML Kit OCR cục bộ** để chuẩn hóa thành văn bản câu hỏi.
+3. **AI giải bài tập**: AIswer gửi nội dung câu hỏi qua **Google Gemini API** hoặc **OpenAI / Compatible API** (dùng API Key do người dùng cấu hình và lưu cục bộ trên thiết bị) để giải chi tiết từng câu.
+4. **AIswer tự động điền kết quả vào Ứng dụng A**: AIswer tự động điền đáp án vào các ô nhập liệu / lựa chọn trắc nghiệm tương ứng trên Ứng dụng A.
+   - *Đã loại bỏ chức năng "Điền bản nháp (Draft API)" vì không cần thiết.*
+5. **Người dùng tự kiểm tra & quyết định nộp bài**: AIswer **tuyệt đối không bao giờ** nhấn nút Nộp bài / Gửi / Submit. Người dùng tự kiểm tra lại bài làm trực tiếp trên Ứng dụng A và tự quyết định nộp bài hay không.
 
 Ví dụ có 12 câu trên 3 ảnh, trong đó câu 8 bị cắt mất biểu đồ. Hiển thị 11 lời giải và 1 câu cần thêm hình. Khi bổ sung ảnh chỉ giải lại câu 8. Nếu ứng dụng B không hỗ trợ ghi nháp, vẫn cho sao chép từng câu tự luận và xem nội dung lựa chọn trắc nghiệm.
 
