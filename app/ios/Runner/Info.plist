@@ -47,6 +47,10 @@
 			</array>
 		</dict>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>AIswer cần quyền camera khi bạn chủ động chụp ảnh bài tập để nhận dạng chữ (OCR).</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>AIswer cần quyền chọn ảnh bài tập bạn chủ động chọn từ thư viện.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

@@ -227,7 +227,7 @@ class AiswerTheme {
           letterSpacing: -0.2,
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: c.bgSurface,
         elevation: 0,
         margin: EdgeInsets.zero,
